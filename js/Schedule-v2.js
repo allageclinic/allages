@@ -98,11 +98,6 @@ document.addEventListener("DOMContentLoaded", function() {
     availableSchedules = [];
     statusEl.textContent = "門診表載入中";
     renderSchedule(now);
-    // Expire the uploaded month's JPGs instead of relabeling them next month.
-    if (imgEl.dataset.scheduleMonth !== `${now.getFullYear()}-${pad(now.getMonth() + 1)}`) {
-      statusEl.textContent = "本月門診表尚未提供";
-      return;
-    }
     const first = new Date(now.getFullYear(), now.getMonth(), 1);
     const last = new Date(now.getFullYear(), now.getMonth() + 1, 0);
     const firstMonday = getMonday(first);
