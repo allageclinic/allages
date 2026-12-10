@@ -373,7 +373,6 @@
 
 @media (max-width: 576px) {
   .homepage #home #carouselExampleFade { --banner-ratio: 1000 / 1268; }
-  .homepage #home #carouselExampleFade .carousel-inner { max-height: calc(100svh - 240px) !important; }
   .homepage #home :is(.carousel-control-prev, .carousel-control-next) { width: 34px !important; height: 34px !important; font-size: 16px; }
   .homepage .quick-access-grid a { padding: 14px 10px; gap: 10px; font-size: 16px; min-height: 84px; }
   .homepage .quick-access-grid a > .bi:first-child { font-size: 23px; }
