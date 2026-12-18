@@ -1,4 +1,28 @@
 document.addEventListener("DOMContentLoaded", function () {
+  const bmiFrame = document.getElementById("bmiCalculator");
+  if (bmiFrame) {
+    function setBmiHeight(height) {
+      if (Number.isFinite(height) && height > 0) {
+        bmiFrame.style.height = Math.ceil(height) + "px";
+      }
+    }
+
+    function syncBmiHeight() {
+      const body = bmiFrame.contentDocument?.body;
+      if (body) setBmiHeight(body.offsetHeight);
+    }
+
+    window.addEventListener("message", function (event) {
+      if (event.source === bmiFrame.contentWindow &&
+          event.origin === window.location.origin &&
+          event.data?.type === "allage-bmi") {
+        setBmiHeight(event.data.height);
+      }
+    });
+    bmiFrame.addEventListener("load", syncBmiHeight);
+    syncBmiHeight();
+  }
+
   const schedule = document.getElementById("clinicSchedule");
   const dialog = document.getElementById("scheduleDialog");
   const largeImage = document.getElementById("scheduleLarge");
