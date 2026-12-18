@@ -1,5 +1,16 @@
 // 頁面共用功能
 document.addEventListener('DOMContentLoaded', function() {
+  // Close the shared mobile navigation after choosing a destination.
+  document.querySelectorAll('.site-navigation .navbar-collapse').forEach(function(navigation) {
+    navigation.querySelectorAll('a:not(.dropdown-toggle)').forEach(function(link) {
+      link.addEventListener('click', function() {
+        if (navigation.classList.contains('show')) {
+          bootstrap.Collapse.getOrCreateInstance(navigation, { toggle: false }).hide();
+        }
+      });
+    });
+  });
+
   // 懶加載圖片
   const lazyImages = document.querySelectorAll('.lazy-load');
   

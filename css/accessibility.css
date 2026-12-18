@@ -1,0 +1,87 @@
+/* Typography uses rem so changing the root size also enlarges fixed-size text. */
+html[data-text-size="large"] {
+  font-size: 125%;
+}
+
+.site-navigation .font-size-item {
+  display: flex;
+  align-items: center;
+}
+
+.font-size-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #20775e;
+  border-radius: 6px;
+  background: #fff;
+  color: #20775e;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.font-size-toggle:hover {
+  background: #f0f6f3;
+}
+
+.font-size-toggle[aria-pressed="true"] {
+  background: #20775e;
+  color: #fff;
+}
+
+.font-size-toggle:focus-visible {
+  outline: 3px solid #a43f63;
+  outline-offset: 4px;
+}
+
+.font-size-toggle__icon {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  line-height: 1;
+}
+
+.font-size-toggle__icon span:first-child {
+  font-size: 0.75em;
+}
+
+.font-size-toggle__icon span:last-child {
+  font-size: 1.15em;
+}
+
+html[data-text-size="large"] .site-navigation .container {
+  max-width: 1400px;
+}
+
+html[data-text-size="large"] :is(main, section, #timeinfo, #traffic) {
+  scroll-margin-top: 8rem;
+}
+
+/* Keep enlarged navigation links visible without squeezing them into one row. */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  html[data-text-size="large"] .site-navigation .container {
+    flex-wrap: wrap;
+  }
+
+  html[data-text-size="large"] .site-navigation .navbar-brand {
+    flex-basis: 100%;
+    margin: 0 0 8px;
+  }
+
+  html[data-text-size="large"] .site-navigation .navbar-collapse {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 1199px) {
+  .site-navigation .font-size-item {
+    padding: 4px 12px;
+  }
+}

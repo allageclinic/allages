@@ -1,0 +1,187 @@
+/* Shared navigation for the homepage and standalone tools. */
+.navbar.site-navigation {
+  --primary-color: #20775e;
+  --home-text: #263633;
+  --home-line: #dce5e0;
+  color: var(--home-text);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+.site-navigation :where(h1, a, span, li, button) {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+.site-navigation .container {
+  width: calc(100% - 48px);
+  max-width: 1200px;
+  padding: 0;
+}
+.site-navigation a {
+  text-underline-offset: 4px;
+}
+.site-navigation a:focus-visible,
+.site-navigation button:focus-visible {
+  outline: 3px solid #a43f63;
+  outline-offset: 4px;
+}
+
+.navbar.site-navigation {
+  background: #fff !important;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--home-line);
+  box-shadow: 0 2px 12px #26363308;
+  filter: none;
+}
+.site-navigation .navbar-brand {
+  gap: 12px;
+  margin: 0 24px 0 0;
+}
+.site-navigation .navbar-brand img {
+  width: 46px;
+  height: 46px;
+}
+.site-navigation .navbar-brand h1 {
+  font-size: 1.625rem;
+  line-height: 1.4;
+  color: var(--home-text);
+}
+.site-navigation .navbar-nav {
+  align-items: center;
+  gap: 3px;
+}
+.site-navigation .nav-item {
+  margin: 0;
+  font-weight: 500;
+}
+.site-navigation .nav-item:hover {
+  transform: none;
+  background: #f0f6f3;
+}
+.site-navigation .nav-item .nav-link {
+  font-size: 1.125rem;
+  font-weight: 500;
+  padding: 10px;
+  color: var(--home-text) !important;
+}
+.site-navigation .nav-item .nav-link.active {
+  color: var(--primary-color) !important;
+  font-weight: 700;
+}
+.site-navigation .nav-item .nav-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.site-navigation .dropdown-menu {
+  border: 1px solid var(--home-line);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px #26363312;
+}
+.site-navigation .nav-item .dropdown-item {
+  font-size: 1.125rem;
+  font-weight: 400;
+  text-align: left;
+  padding: 10px 20px;
+}
+.site-navigation .dropdown-item:hover {
+  background: #f0f6f3;
+  color: var(--primary-color);
+}
+.site-navigation .navbar-toggler {
+  border: 1px solid var(--home-line);
+  padding: 6px;
+  border-radius: 6px;
+}
+
+@media (max-width: 1199px) {
+  .site-navigation .navbar-brand {
+    margin-right: 12px;
+  }
+  .site-navigation .navbar-brand h1 {
+    font-size: 1.4375rem;
+  }
+  .site-navigation .nav-item .nav-link {
+    padding: 10px 8px;
+    font-size: 1.0625rem;
+  }
+}
+@media (max-width: 1199px) {
+  .navbar.site-navigation {
+    padding: 12px 0;
+  }
+  .site-navigation .navbar-collapse {
+    padding: 12px 0 0;
+  }
+  .site-navigation .navbar-nav {
+    align-items: stretch;
+    gap: 4px;
+  }
+  .site-navigation .nav-item .nav-link {
+    padding: 10px 12px;
+    font-size: 1.125rem;
+  }
+  .site-navigation .dropdown-menu {
+    box-shadow: none;
+    margin: 0;
+  }
+}
+@media (max-width: 767px) {
+  .site-navigation .container {
+    width: calc(100% - 32px);
+  }
+  .site-navigation .navbar-brand {
+    gap: 8px;
+    margin-right: 0;
+    min-width: 0;
+    flex: 1;
+  }
+  .site-navigation .navbar-brand h1 {
+    font-size: 1.375rem;
+    min-width: 0;
+    white-space: normal;
+  }
+  .site-navigation .navbar-brand img {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+  .site-navigation .navbar-toggler {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 360px) {
+  .site-navigation .navbar-brand h1 {
+    font-size: 1.25rem;
+  }
+  .site-navigation .navbar-brand img {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .navbar.site-navigation {
+    padding-block: 9.6px;
+  }
+  .site-navigation .navbar-brand {
+    gap: 6.4px;
+  }
+  .site-navigation .navbar-brand h1 {
+    font-size: 1.1rem;
+  }
+  .site-navigation .navbar-brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .site-navigation .navbar-toggler {
+    padding: 4.8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-navigation *,
+  .site-navigation *::before,
+  .site-navigation *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

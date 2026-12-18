@@ -79,15 +79,6 @@ document.addEventListener("DOMContentLoaded", function () {
     setPaused(event.matches);
   });
 
-  const navigation = document.getElementById("navbarNav");
-  navigation.querySelectorAll("a:not(.dropdown-toggle)").forEach(function (link) {
-    link.addEventListener("click", function () {
-      if (navigation.classList.contains("show")) {
-        bootstrap.Collapse.getOrCreateInstance(navigation, { toggle: false }).hide();
-      }
-    });
-  });
-
   new Swiper("#preventive-care .slide-content", {
     slidesPerView: 3,
     spaceBetween: 20,

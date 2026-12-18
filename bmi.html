@@ -2,388 +2,194 @@
 <html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
-    <title>BMI 計算機</title>
+    <script src="./js/accessibility.js?v=20261218-1"></script>
+
+    <meta
+      name="description"
+      content="樂活全齡綜合診所成人 BMI 計算機，輸入身高與體重即可試算 BMI 及參考體重範圍，選填性別與年齡可估算體脂率。"
+    />
+    <link
+      rel="canonical"
+      href="https://allageclinic.github.io/allages/bmi.html"
+    />
 
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <style>
-      :root {
-        color-scheme: light;
-        --bg: #f4f7f5;
-        --card: #fff;
-        --ink: #263633;
-        --mute: #63716c;
-        --line: #dce5e0;
-        --soft: #f0f6f3;
-        --accent: #20775e;
-        --accent-hover: #155c48;
-        --focus: #a43f63;
-        --c0: #33758e;
-        --c1: var(--accent);
-        --c2: #b5ab92;
-        --c3: #a43f63;
-        box-sizing: border-box;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html {
-        scroll-padding-top: env(safe-area-inset-top, 0px);
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family:
-          "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui,
-          sans-serif;
-        font-size: 18px;
-        line-height: 1.8;
-        padding: 24px 16px;
-      }
-      main {
-        max-width: 980px;
-        margin: 0 auto;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 28px;
-      }
-      .wrap {
-        display: grid;
-        grid-template-columns: 300px minmax(0, 1fr);
-        gap: 36px;
-        align-items: start;
-      }
-      .out {
-        min-width: 0;
-      }
-      .out .result {
-        margin-top: 0;
-      }
-      .out .bar {
-        margin-top: 40px;
-      }
-      h1 {
-        font-size: clamp(1.5rem, 3vw, 2rem);
-        font-weight: 700;
-        line-height: 1.45;
-        margin: 0 0 8px;
-      }
-      .row {
-        display: grid;
-        grid-template-columns: 64px 1fr;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 12px;
-      }
-      label,
-      .lab {
-        font-weight: 600;
-        font-size: 0.95rem;
-      }
-      .field {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      input[type="number"] {
-        flex: 1;
-        min-width: 0;
-        font: inherit;
-        font-size: 1.15rem;
-        font-weight: 600;
-        padding: 10px 12px;
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        background: var(--card);
-        color: var(--ink);
-      }
-      input::placeholder {
-        color: var(--mute);
-        font-size: 1rem;
-        font-weight: 400;
-        opacity: 1;
-      }
-      input[type="number"]:hover {
-        border-color: #9aaba2;
-      }
-      input[type="number"][aria-invalid="true"] {
-        border-color: var(--c3);
-      }
-      input:focus-visible,
-      button:focus-visible,
-      a:focus-visible {
-        outline: 3px solid var(--focus);
-        outline-offset: 4px;
-      }
-      .unit {
-        color: var(--mute);
-        font-size: 0.9rem;
-        width: 3.2em;
-      }
-      .seg {
-        display: flex;
-        gap: 8px;
-      }
-      .seg button {
-        flex: 1;
-        font: inherit;
-        font-weight: 600;
-        padding: 10px;
-        min-height: 48px;
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        background: var(--card);
-        color: var(--ink);
-        cursor: pointer;
-      }
-      .seg button:hover {
-        border-color: var(--accent);
-        background: var(--soft);
-      }
-      .seg button[aria-pressed="true"] {
-        border-color: var(--accent);
-        background: var(--accent);
-        color: var(--card);
-      }
-      .result {
-        margin-top: 20px;
-        padding: 20px;
-        border-radius: 6px;
-        background: var(--soft);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        align-items: center;
-        border-left: 4px solid var(--tone, var(--c1));
-      }
-      .num {
-        font-size: 3.4rem;
-        font-weight: 800;
-        line-height: 1;
-        color: var(--ink);
-        letter-spacing: -0.03em;
-        font-variant-numeric: tabular-nums;
-      }
-      .cat {
-        font-size: 1.3rem;
-        font-weight: 700;
-      }
-      .tip {
-        color: var(--mute);
-        font-size: 0.9rem;
-        margin-top: 2px;
-      }
-      .bar {
-        position: relative;
-        height: 12px;
-        border-radius: 6px;
-        margin: 34px 0 6px;
-        background: linear-gradient(
-          90deg,
-          var(--c0) 0,
-          var(--c0) 17.5%,
-          var(--c1) 17.5%,
-          var(--c1) 45%,
-          var(--c2) 45%,
-          var(--c2) 60%,
-          var(--c3) 60%,
-          var(--c3) 100%
-        );
-      }
-      .dot {
-        position: absolute;
-        top: 50%;
-        width: 22px;
-        height: 22px;
-        border-radius: 50%;
-        background: var(--card);
-        border: 4px solid var(--ink);
-        transform: translate(-50%, -50%);
-        transition: left 0.3s;
-      }
-      .ticks {
-        position: relative;
-        height: 36px;
-        font-size: 0.9rem;
-        color: var(--mute);
-      }
-      .ticks span {
-        position: absolute;
-        transform: translateX(-50%);
-        text-align: center;
-        white-space: nowrap;
-      }
-      .ticks span:first-child {
-        transform: none;
-      }
-      .ticks span:last-child {
-        transform: translateX(-100%);
-      }
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        margin-top: 14px;
-      }
-      .stat {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 12px 14px;
-      }
-      .stat small {
-        display: block;
-        color: var(--mute);
-        font-size: 0.9rem;
-      }
-      .stat b {
-        font-size: 1.1rem;
-        font-variant-numeric: tabular-nums;
-      }
-      .note {
-        margin: 22px 0 0;
-        padding-top: 16px;
-        border-top: 1px solid var(--line);
-        color: var(--mute);
-        font-size: 0.9rem;
-      }
-      .err {
-        color: var(--c3);
-        font-size: 0.9rem;
-        min-height: 1.4em;
-        margin: 4px 0 0;
-      }
-      @media (max-width: 760px) {
-        .wrap {
-          grid-template-columns: 1fr;
-          gap: 8px;
-        }
-        .out .result {
-          margin-top: 12px;
-        }
-      }
-      @media (max-width: 420px) {
-        .result {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 8px;
-        }
-        .row {
-          grid-template-columns: 52px 1fr;
-        }
-      }
 
-      body.embedded {
-        padding: 0;
-        background: transparent;
-      }
-      .embedded main {
-        max-width: none;
-      }
-      .wrap > *,
-      .field,
-      .seg,
-      input {
-        min-width: 0;
-      }
-      input[type="number"] {
-        width: 100%;
-      }
-      .result > div + div {
-        flex: 1 1 150px;
-      }
-      .actions {
-        display: flex;
-        justify-content: space-between;
-        gap: 8px;
-      }
-      .actions button {
-        font: inherit;
-        cursor: pointer;
-        border: 1px solid var(--accent);
-        background: var(--card);
-        border-radius: 6px;
-        color: var(--accent);
-        padding: 10px 18px;
-        min-height: 48px;
-        font-weight: 600;
-      }
-      .actions button:hover {
-        background: var(--soft);
-      }
-      #sample {
-        background: var(--accent);
-        color: var(--card);
-      }
-      #sample:hover {
-        border-color: var(--accent-hover);
-        background: var(--accent-hover);
-      }
-      a {
-        color: var(--accent);
-        text-underline-offset: 4px;
-      }
-      a:hover {
-        color: var(--accent-hover);
-      }
-      .intro {
-        margin: 0 0 22px;
-        color: var(--mute);
-      }
-      @media (max-width: 760px) {
-        body {
-          padding: 10px;
-        }
-        main {
-          padding: 18px;
-        }
-        .out .bar {
-          margin-top: 26px;
-        }
-        .err:empty {
-          min-height: 0;
-        }
-        .actions {
-          margin-top: 12px;
-        }
-      }
-      @media (max-width: 420px) {
-        .result > div + div {
-          flex: auto;
-        }
-        .stat {
-          padding: 10px;
-        }
-        .stat b {
-          font-size: 1rem;
-        }
-        .ticks {
-          font-size: 0.8rem;
-        }
-      }
-      @media (max-width: 350px) {
-        .stats {
-          grid-template-columns: 1fr;
-        }
-        .ticks span:first-child {
-          display: none;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .dot {
-          transition: none;
-        }
-      }
-    </style>
+    <!-- Required meta tags -->
+    <link rel="shortcut icon" href="./images/favico.ico" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge，chrome=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/style.css?v=20261218-large-text" />
+    <link rel="stylesheet" href="./css/navigation.css?v=20261218-large-text" />
+    <link rel="stylesheet" href="./css/accessibility.css?v=20261218-1" />
+    <!-- Preconnect 提前建立連接 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="robots" content="index, follow" />
+
+    <meta
+      property="og:url"
+      content="https://allageclinic.github.io/allages/bmi.html"
+    />
+    <meta
+      property="og:image"
+      content="https://allageclinic.github.io/allages/images/thumbs/BANNER_FB.jpg"
+    />
+    <meta
+      property="product:retailer_item_id"
+      content="facebook_61560249694438"
+    />
+    <meta property="og:image:type" content="images/jpeg" />
+    <meta property="og:image:width" content="612" />
+    <meta property="og:image:height" content="689" />
+    <meta property="og:image:alt" content="樂活全齡綜合診所官網" />
+    <meta
+      property="og:title"
+      content="關於我們｜樂活全齡綜合診所｜台南仁德家醫科・骨科・復健科・長照服務｜全齡健康照顧"
+    />
+    <meta
+      name="og:description"
+      content="關於我們 | 樂活全齡綜合診所 | 樂活全齡 照顧全民 | 本院位於仁德區,由家庭醫學專科、骨科專科醫師提供成人與小兒各項醫療服務,並設有X光機檢查與復健治療。
+    包含：三高與各式急慢性疾病、常見皮膚疾患、感冒喉嚨痛鼻炎、腸胃道疾病與骨科疾患。"
+    />
+    <meta
+      name="og:keywords"
+      content="樂活全齡綜合診所,台南家醫科,家醫科診所,家庭醫學,台南家庭醫學,仁德家庭醫學,仁德皮膚,全齡綜合診所,台南樂活全齡,台南仁德樂活全齡,台南仁德全齡綜合診所,台南仁德全齡綜合診所,全齡診所,樂活全齡,兒科疾病,慢性整合醫學,社區與預防醫學,仁德診所,樂活全齡照顧全民"
+    />
+    <!-- Google 搜尋：頁面標題、摘要與主要網址 -->
+    <title>成人 BMI 計算機｜體重範圍與體脂率估算｜樂活全齡綜合診所</title>
   </head>
-  <body>
-    <main>
+  <body class="bmi-page">
+    <nav
+      class="navbar site-navigation navbar-expand-xl navbar-light bg-light sticky-top"
+    >
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="./images/logo01.png" alt="樂活全齡綜合診所 Logo" />
+          <h1>LOHAS 樂活全齡綜合診所</h1>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="開啟導覽選單"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">首頁</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#weekfrom">門診表</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                href="#"
+                role="button"
+                aria-expanded="false"
+              >
+                關於診所
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="aboutus.html">診所簡介</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="index.html#timeinfo">
+                    門診資訊
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="index.html#services">
+                    診療項目
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="index.html#doctor">醫師介紹</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./index.html#traffic">
+                    交通資訊
+                  </a>
+                </li>
+                <!-- <li><hr class="dropdown-divider"></li>
+               <li><a class="dropdown-item" href="#">掛號資訊</a></li> -->
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="health-Edu.html">衛教宣導</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">聯絡我們</a>
+            </li>
+            <li class="nav-item font-size-item">
+              <button
+                class="font-size-toggle"
+                type="button"
+                data-text-size-toggle
+                aria-pressed="false"
+                aria-label="大字模式"
+                title="放大網站文字"
+              >
+                <span class="font-size-toggle__icon" aria-hidden="true">
+                  <span>A</span>
+                  <span>A</span>
+                </span>
+                <span>大字</span>
+              </button>
+              <span
+                class="visually-hidden"
+                data-text-size-status
+                role="status"
+                aria-live="polite"
+              ></span>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link nav-line"
+                href="https://line.me/ti/p/pyzvr4VGHa"
+              >
+                <img src="./images/line.png" width="26" height="26" alt="" />
+                官方 LINE
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="bmi-calculator">
       <h1>成人 BMI 計算機</h1>
       <p class="intro">
         適用於 18
@@ -520,102 +326,156 @@
         估算，非實測值。資料只在此裝置計算。
       </p>
     </main>
-    <script>
-      const $ = (id) => document.getElementById(id);
-      let sex = null;
-      function selectSex(value) {
-        sex = value;
-        for (const id of ["m", "f"])
-          $(id).setAttribute("aria-pressed", String(id === sex));
-        calc();
-      }
-      function calc() {
-        const h = Number($("h").value),
-          w = Number($("w").value),
-          a = Number($("age").value);
-        let error = "";
-        for (const [id, label] of [
-          ["age", "年齡請填 18 至 120 的整數，未滿 18 歲不適用。"],
-          ["h", "身高請填 100 至 230 公分，最多兩位小數。"],
-          ["w", "體重請填 20 至 250 公斤，最多兩位小數。"],
-        ]) {
-          const field = $(id),
-            invalid = !field.validity.valid;
-          field.setAttribute("aria-invalid", String(invalid));
-          if (invalid && !error) error = label;
-        }
-        $("err").textContent = error;
-        if (error || !h || !w) {
-          for (const id of ["bmi", "range", "ideal", "fat"])
-            $(id).textContent = "—";
-          $("cat").textContent = error ? "請確認資料" : "等待輸入";
-          $("tip").textContent = error
-            ? "修正後會自動更新。"
-            : "請填寫身高與體重。";
-          $("dot").hidden = true;
-          $("res").style.setProperty("--tone", "var(--accent)");
-          return;
-        }
-        const d = Math.round(h * 100) ** 2,
-          n = Math.round(w * 100) * 1e6,
-          b = n / d;
-        const limits = [18.5, 24, 27],
-          i = limits.filter((t) => n >= t * d).length;
-        const rounded = b.toFixed(1),
-          near = Number(rounded) >= limits[i];
-        $("bmi").textContent = near ? "＜" + limits[i] : rounded;
-        $("cat").textContent = ["體重過輕", "健康體位", "過重", "肥胖"][i];
-        $("tip").textContent = near
-          ? "接近分界，依未四捨五入的數值判讀。"
-          : [
-              "BMI 低於 18.5",
-              "BMI 介於 18.5 至未滿 24",
-              "BMI 介於 24 至未滿 27",
-              "BMI 達 27 以上",
-            ][i];
-        $("res").style.setProperty("--tone", "var(--c" + i + ")");
-        $("dot").hidden = false;
-        $("dot").style.left = Math.min(100, Math.max(0, (b - 15) * 5)) + "%";
-        $("ideal").textContent = ((22 * d) / 1e8).toFixed(1) + " 公斤";
-        $("range").textContent =
-          (Math.ceil((18.5 * d) / 1e7) / 10).toFixed(1) +
-          " – " +
-          ((Math.ceil((24 * d) / 1e7) - 1) / 10).toFixed(1);
-        const fat = 1.2 * b + 0.23 * a - (sex === "m" ? 10.8 : 0) - 5.4;
-        $("fat").textContent =
-          !sex || !a
-            ? "待填性別與年齡"
-            : a > 83 || b < 13.9 || b > 40.9 || fat <= 0 || fat >= 100
-              ? "超出估算範圍"
-              : fat.toFixed(1) + "%";
-      }
-      for (const id of ["m", "f"])
-        $(id).onclick = () => selectSex(id === sex ? null : id);
-      for (const id of ["h", "w", "age"]) $(id).oninput = calc;
-      $("sample").onclick = () => {
-        $("age").value = "36";
-        $("h").value = "155";
-        $("w").value = "60";
-        selectSex("f");
-      };
-      function resetCalculator(focus = false) {
-        for (const id of ["h", "w", "age"]) $(id).value = "";
-        selectSex(null);
-        if (focus) $("h").focus();
-      }
-      $("clear").addEventListener("click", () => resetCalculator(true));
-      // Clear values restored by the browser, including when returning from page history.
-      window.addEventListener("pageshow", () => resetCalculator());
-      resetCalculator();
-      if (parent !== window) {
-        document.body.classList.add("embedded");
-        new ResizeObserver(() =>
-          parent.postMessage(
-            { type: "allage-bmi", height: document.body.offsetHeight },
-            "*",
-          ),
-        ).observe(document.body);
-      }
-    </script>
+
+    <!-- 頁尾 -->
+    <footer class="footer py-4">
+      <div class="container">
+        <div class="row">
+          <!-- Logo區域 -->
+          <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+            <div class="footer-logo-container">
+              <img
+                src="./images/logo01.png"
+                alt="樂活全齡綜合診所 Logo"
+                class="footer-logo"
+              />
+              <h2 class="text-white mt-3" style="font-size: 1.5625rem">
+                樂活全齡綜合診所
+              </h2>
+              <p class="text-light small mt-2">專業醫療服務，照顧您全家健康</p>
+            </div>
+          </div>
+
+          <!-- 網站導覽 -->
+          <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+            <h5 class="text-white mb-3">網站導覽</h5>
+            <ul class="list-unstyled footer-nav">
+              <li class="mb-2">
+                <a href="index.html">
+                  <i class="fa-solid fa-house me-2"></i>
+                  首頁
+                </a>
+              </li>
+              <li class="mb-2">
+                <a href="aboutus.html">
+                  <i class="bi bi-info-circle me-2"></i>
+                  關於全齡
+                </a>
+              </li>
+              <li class="mb-2">
+                <a href="health-Edu.html">
+                  <i class="bi bi-play-circle me-2"></i>
+                  衛教宣導
+                </a>
+              </li>
+              <li class="mb-2">
+                <a href="contact.html">
+                  <i class="fa-solid fa-envelope me-2"></i>
+                  聯絡我們
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 聯絡資訊 -->
+          <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+            <h5 class="text-white mb-3">聯絡資訊</h5>
+            <ul class="list-unstyled footer-contact">
+              <li class="mb-2">
+                <i class="bi bi-geo-alt-fill me-2"></i>
+                臺南市仁德區中正路二段1225號
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-telephone-fill me-2"></i>
+                06-2791515
+              </li>
+            </ul>
+
+            <h5 class="text-white mb-3 mt-3">關注我們</h5>
+            <ul class="list-unstyled footer-contact">
+              <li class="social-icons">
+                <a
+                  href="https://www.facebook.com/profile.php?id=61560249694438"
+                  class="mx-2 text-center"
+                  alt="FB"
+                >
+                  <i class="bi bi-facebook mx-auto"></i>
+                </a>
+              </li>
+              <li class="social-icons">
+                <a
+                  href="https://www.youtube.com/channel/UCkEuvhxYM_oItVE_SrB5vyA"
+                  class="mx-2 text-center"
+                  alt="YT"
+                >
+                  <i class="bi bi-youtube mx-auto"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+            <h5 class="text-white mb-3">粉絲專頁</h5>
+            <div
+              class="fb-page"
+              data-href="https://www.facebook.com/profile.php?id=61560249694438"
+              data-tabs="timeline"
+              data-width=""
+              data-height="300"
+              data-small-header="false"
+              data-adapt-container-width="true"
+              data-hide-cover="false"
+              data-show-facepile="false"
+            >
+              <blockquote
+                cite="https://www.facebook.com/profile.php?id=61560249694438"
+                class="fb-xfbml-parse-ignore"
+              >
+                <a
+                  href="https://www.facebook.com/profile.php?id=61560249694438"
+                >
+                  樂活全齡綜合診所
+                </a>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+
+        <hr class="footer-divider my-4" />
+
+        <!-- 版權聲明 -->
+        <div class="row">
+          <div class="col-12 text-center">
+            <p class="mb-1 small">
+              禁止任何網際網路服務業者轉錄其網路資訊之內容供人點閱。(但以網路搜尋或超連結方式，進入醫療機構之網址(域)直接點閱者，不在此限)
+            </p>
+            <p class="mb-0 small">
+              © 2025 樂活全齡綜合診所 All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 回到頂部按鈕 -->
+    <div class="to-top-container">
+      <a href="#" class="to-top-button">
+        <i class="bi bi-arrow-up-circle-fill"></i>
+      </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="./js/main.js?v=20261218-nav"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/bmi.js"></script>
+
+    <!-- Facebook SDK -->
+    <div id="fb-root"></div>
+    <script
+      async
+      defer
+      crossorigin="anonymous"
+      src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v23.0"
+    ></script>
   </body>
 </html>
