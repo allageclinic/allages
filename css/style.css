@@ -1939,3 +1939,7 @@ small,
 .bmi-page.embedded > .to-top-container {
   display: none;
 }
+
+.font-size-16px {
+  font-size: 16px !important;
+}
