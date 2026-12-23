@@ -1,0 +1,112 @@
+/* Only the homepage module creates these elements, inside the banner image area. */
+.christmas-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  contain: layout paint style;
+  opacity: 0;
+}
+
+.christmas-overlay,
+.christmas-overlay * {
+  pointer-events: none;
+}
+
+.christmas-particle {
+  position: absolute;
+  top: -24px;
+  left: var(--christmas-left);
+  width: var(--christmas-size);
+  height: calc(100% + 48px);
+  opacity: var(--christmas-opacity);
+  animation: christmas-fall var(--christmas-fall-duration) linear var(--christmas-fall-delay) infinite;
+}
+
+.christmas-flake {
+  display: block;
+  width: var(--christmas-size);
+  height: var(--christmas-size);
+  animation: christmas-sway var(--christmas-sway-duration) ease-in-out var(--christmas-sway-delay) infinite alternate;
+}
+
+.christmas-depth-0 .christmas-flake { filter: blur(0.6px); }
+.christmas-depth-2 .christmas-snow { filter: blur(0.25px); }
+
+.christmas-snow {
+  border-radius: 50%;
+  background: #fffefa;
+}
+
+.christmas-crystal {
+  fill: none;
+  stroke: #fffefa;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.christmas-star { fill: #e8d4a5; }
+
+.christmas-decoration {
+  position: absolute;
+  top: 0;
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+.christmas-decoration-left {
+  left: 0;
+  width: clamp(120px, 9vw, 168px);
+}
+
+.christmas-decoration-right {
+  right: 0;
+  width: clamp(56px, 4.5vw, 76px);
+}
+
+.christmas-decoration-mobile {
+  left: 0;
+  width: 48px;
+}
+
+.christmas-hanging {
+  transform-box: view-box;
+  transform-origin: var(--christmas-anchor);
+  animation: christmas-ornament-sway 5.6s ease-in-out var(--christmas-hang-delay) infinite alternate;
+}
+
+@keyframes christmas-ornament-sway {
+  from { transform: rotate(-1.3deg); }
+  to { transform: rotate(1.3deg); }
+}
+
+@keyframes christmas-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--christmas-drift), 100%, 0); }
+}
+
+@keyframes christmas-sway {
+  0% { transform: translateX(calc(-1 * var(--christmas-sway))) rotate(var(--christmas-rotation-from)); }
+  50% { transform: translateX(var(--christmas-sway)) rotate(var(--christmas-rotation-middle)); }
+  100% { transform: translateX(calc(-1 * var(--christmas-sway))) rotate(var(--christmas-rotation-to)); }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .christmas-decoration-left { width: 90px; }
+  .christmas-decoration-right { width: 52px; }
+  .christmas-depth-0 .christmas-flake { filter: blur(0.3px); }
+  .christmas-depth-2 .christmas-snow { filter: none; }
+}
+
+@media (max-width: 767px) {
+  .christmas-flake { filter: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-overlay { display: none; }
+  .christmas-particle,
+  .christmas-flake,
+  .christmas-hanging { animation: none; }
+}
